@@ -1,0 +1,22 @@
+{
+  "name": "@starlight/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply starlight-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply starlight-db --remote"
+  },
+  "dependencies": {
+    "hono": "^4.7.4",
+    "partyserver": "^0.1.5"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250401.0",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.10.0"
+  }
+}

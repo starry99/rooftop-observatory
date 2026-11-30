@@ -1,0 +1,20 @@
+{
+  "name": "starlight-rooftop",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,server -c cyan,magenta \"npm run dev:web\" \"npm run dev:server\"",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "dev:server": "npm --workspace=apps/server run dev",
+    "build": "npm --workspace=apps/web run build && npm --workspace=apps/server run typecheck",
+    "typecheck": "npm --workspace=apps/web run typecheck && npm --workspace=apps/server run typecheck",
+    "filter-stars": "python3 scripts/filter_stars.py",
+    "db:migrate:local": "npm --workspace=apps/server run db:migrate:local"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
